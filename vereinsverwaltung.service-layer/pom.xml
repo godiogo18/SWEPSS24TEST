@@ -20,7 +20,7 @@
 		<dependency>
 			<groupId>de.hrw.swep</groupId>
 			<artifactId>vereinsverwaltung.db-layer</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>1.0.0</version>
 		</dependency>
 	</dependencies>
 	<build>
