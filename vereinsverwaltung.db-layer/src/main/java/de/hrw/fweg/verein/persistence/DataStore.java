@@ -188,27 +188,32 @@ public class DataStore implements DataStoreReadInterface, DataStoreWriteInterfac
 
     private boolean memberExists(int id) {
         Connection c = null;
-        boolean result;
-        try {
-            /* TODO A4 a) [Zweig PreparedStatements] Prepared Statements: Diese Klasse arbeitet
+       // boolean result;
+        /* TODO A4 a) [Zweig PreparedStatements] Prepared Statements: Diese Klasse arbeitet
                 noch nicht vollständig
                 mit Prepared Statements und ist deshalb möglicherweise anfällig für manche
                 Angriffe. Stellen Sie die Methode memberExists(int id) auf Prepared Statements
                 um. */
-             String sqlStr = "SELECT id FROM MEMBERS WHERE id='" + id + "'";
-             ;
+        String sqlStr = "SELECT id FROM MEMBERS WHERE id= ?";
+
+        try {
+            c = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+            PreparedStatement pstmt = c.prepareStatement(sqlStr);
+
+            pstmt.setInt(1, id);
+
+            try (ResultSet rs = pstmt.executeQuery()){
+                return getBoolean(rs);
+            }
+            } catch (SQLException e){
+                throw new PersistenceException("Member does not exist.", e);
+            } finally {
+                safeClose(c);
+            }
             // Diesen Kommentar müssen Sie verändern, wenn Sie die Aufgaben 4 oder 6 nicht
             // bearbeiten können
-            ;
-             c = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
-            ResultSet rs = c.createStatement().executeQuery(sqlStr);
-            result = getIntList(rs).iterator().hasNext();
-        }catch (SQLException e) {
-            result = false;
-        } finally {
-            safeClose(c);
-        }
-        return result;
+
+
     }
 
     /**
