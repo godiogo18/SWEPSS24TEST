@@ -19,9 +19,7 @@ import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author andriesc
@@ -207,8 +205,15 @@ public class MemberServiceImplIntegrationTest {
     @Test
     public void testStoreIllegalMember() {
         // versucht, ein Mitglied mit ungültiger ID in der Datenbank zu speichern
-        Member illegalMember = new Member(-1, "illegal", "member", 2024, 0, 0);
-        memberService.storeMember(illegalMember);
+        Member illegalMember = new Member(-1, "illegal",
+                "member", 2024, 0, 0);
+        try {
+            memberService.storeMember(illegalMember);
+            fail();
+        } catch (IllegalArgumentException e){
+            assertEquals("Member not valid for storing in database.", e.getMessage());
+        }
+
     }
 
 
