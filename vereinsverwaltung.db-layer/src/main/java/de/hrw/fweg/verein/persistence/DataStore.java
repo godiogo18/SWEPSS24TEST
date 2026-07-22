@@ -195,15 +195,15 @@ public class DataStore implements DataStoreReadInterface, DataStoreWriteInterfac
                 mit Prepared Statements und ist deshalb möglicherweise anfällig für manche
                 Angriffe. Stellen Sie die Methode memberExists(int id) auf Prepared Statements
                 um. */
-             String sqlStr = "SELECT id FROM MEMBERS WHERE id='" + id + "'";
-             ;
+            String sqlStr = "SELECT id FROM MEMBERS WHERE id='" + id + "'";
+
             // Diesen Kommentar müssen Sie verändern, wenn Sie die Aufgaben 4 oder 6 nicht
             // bearbeiten können
-            ;
-             c = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+
+            c = DriverManager.getConnection(dbUrl, dbUser, dbPassword);
             ResultSet rs = c.createStatement().executeQuery(sqlStr);
             result = getIntList(rs).iterator().hasNext();
-        }catch (SQLException e) {
+        } catch (SQLException e) {
             result = false;
         } finally {
             safeClose(c);
