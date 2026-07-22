@@ -6,12 +6,15 @@ package de.hrw.fweg.verein.service;
 import de.hrw.fweg.verein.business.Member;
 import de.hrw.fweg.verein.persistence.DataStoreReadInterface;
 import de.hrw.fweg.verein.persistence.DataStoreWriteInterface;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.when;
 
 /**
  * @author andriesc
@@ -34,6 +37,18 @@ public class MemberServiceImplMockTest {
     private MemberServiceInterface memberService;
     private DataStoreReadInterface dbReadMock;
     private DataStoreWriteInterface dbWriteMock;
+
+    @BeforeEach
+    public void setUp(){
+        dbReadMock = Mockito.mock(DataStoreReadInterface.class);
+        dbWriteMock = Mockito.mock(DataStoreWriteInterface.class);
+        when(dbReadMock.getAllMembers()).thenReturn(List.of(0));
+        when(dbReadMock.getFirstNameOfMitglied(0)).thenReturn(VORNAME_HEINER);
+        when((dbReadMock.getLastNameOfMitglied(0))).thenReturn(NACHNAME_MEIER);
+        when(dbReadMock.isMemberActive(0)).thenReturn(true);
+
+        memberService = new MemberServiceImpl(dbReadMock, dbWriteMock);
+    }
 
     @Test
     public void testGetAllMembers() {
