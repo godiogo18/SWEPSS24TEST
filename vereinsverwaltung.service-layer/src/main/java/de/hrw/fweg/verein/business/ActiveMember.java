@@ -33,7 +33,7 @@ public class ActiveMember implements MemberStatusInterface {
      */
     @Override
     public void setMemberToPassive() {
-        // TODO Auto-generated method stub
+        this.member.setCurrentState(new PassiveMember(this.member));
     }
 
     /**
@@ -41,7 +41,7 @@ public class ActiveMember implements MemberStatusInterface {
      */
     @Override
     public void setMemberToActive() {
-        // TODO Auto-generated method stub
+        System.out.println("Member already active!");
     }
 
     /**

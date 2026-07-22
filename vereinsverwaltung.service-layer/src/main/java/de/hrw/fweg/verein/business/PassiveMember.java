@@ -37,7 +37,7 @@ public class PassiveMember implements MemberStatusInterface {
      */
     @Override
     public void setMemberToPassive() {
-        // TODO Auto-generated method stub
+        throw new IllegalStateException();
     }
 
     /**
@@ -45,7 +45,7 @@ public class PassiveMember implements MemberStatusInterface {
      */
     @Override
     public void setMemberToActive() {
-        // TODO Auto-generated method stub
+        this.member.setCurrentState(new ActiveMember(this.member));
     }
 
     /**
