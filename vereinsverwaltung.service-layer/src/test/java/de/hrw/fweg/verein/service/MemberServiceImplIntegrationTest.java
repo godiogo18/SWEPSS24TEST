@@ -6,9 +6,16 @@ package de.hrw.fweg.verein.service;
 
 import de.hrw.fweg.verein.business.Member;
 import de.hrw.fweg.verein.persistence.DataStore;
+import org.dbunit.Assertion;
+import org.dbunit.IDatabaseTester;
+import org.dbunit.JdbcDatabaseTester;
+import org.dbunit.dataset.IDataSet;
+import org.dbunit.dataset.xml.FlatXmlDataSet;
+import org.dbunit.dataset.xml.FlatXmlDataSetBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.io.File;
 import java.util.Arrays;
 import java.util.List;
 
@@ -48,11 +55,20 @@ public class MemberServiceImplIntegrationTest {
     private final String dbPassword = "";
 
     private MemberServiceInterface memberService;
+    private IDatabaseTester databaseTester;
 
     @BeforeEach
     public void setUp() throws Exception {
         DataStore db = new DataStore();
         memberService = new MemberServiceImpl(db, db);
+
+         databaseTester = new JdbcDatabaseTester(
+                 "org.hsqldb.jdbcDriver", connectionString, dbUser, dbPassword);
+         databaseTester.setDataSet(
+                 new FlatXmlDataSetBuilder().build(new File("full.xml")));
+         databaseTester.onSetup();
+
+
     }
 
     @Test
@@ -134,7 +150,7 @@ public class MemberServiceImplIntegrationTest {
      *  XML-Schnappschuss afterinsert.xml entspricht.
      */
     @Test
-    public void testStoreMemberInsert() {
+    public void testStoreMemberInsert() throws Exception {
         List<Member> allMembers = memberService.getAllMembers();
         // vorher nur 5 Mitglieder
         assertEquals(5, allMembers.size());
@@ -170,6 +186,12 @@ public class MemberServiceImplIntegrationTest {
             }
         }
         // finale Prüfung, dass das neue Mitglied enthalten war
+        IDatabaseTester databaseTester = new JdbcDatabaseTester(
+                "org.hsqldb.jdbcDriver",connectionString, dbUser, dbPassword );
+        IDataSet actual = databaseTester.getConnection().createDataSet();
+        Assertion.assertEquals(new FlatXmlDataSetBuilder().build(new File("afterinsert.xml")),
+                actual);
+
         assertTrue(foundNewMember);
     }
 
