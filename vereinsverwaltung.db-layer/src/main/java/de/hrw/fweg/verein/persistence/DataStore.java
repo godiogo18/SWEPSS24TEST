@@ -188,7 +188,6 @@ public class DataStore implements DataStoreReadInterface, DataStoreWriteInterfac
 
     private boolean memberExists(int id) {
         Connection c = null;
-       // boolean result;
         /* TODO A4 a) [Zweig PreparedStatements] Prepared Statements: Diese Klasse arbeitet
                 noch nicht vollständig
                 mit Prepared Statements und ist deshalb möglicherweise anfällig für manche
