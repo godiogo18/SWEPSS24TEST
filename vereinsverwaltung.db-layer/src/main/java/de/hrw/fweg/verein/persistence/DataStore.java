@@ -201,14 +201,14 @@ public class DataStore implements DataStoreReadInterface, DataStoreWriteInterfac
 
             pstmt.setInt(1, id);
 
-            try (ResultSet rs = pstmt.executeQuery()){
+            try (ResultSet rs = pstmt.executeQuery()) {
                 return getBoolean(rs);
             }
-            } catch (SQLException e){
-                throw new PersistenceException("Member does not exist.", e);
-            } finally {
-                safeClose(c);
-            }
+        } catch (SQLException e) {
+            throw new PersistenceException("Member does not exist.", e);
+        } finally {
+            safeClose(c);
+        }
             // Diesen Kommentar müssen Sie verändern, wenn Sie die Aufgaben 4 oder 6 nicht
             // bearbeiten können
 
